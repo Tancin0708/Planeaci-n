@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeación Didáctica - Unidad 1: Edad Adulta Temprana</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar for notes area */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* Checkbox animation */
+        .checkbox-custom:checked + label {
+            text-decoration: line-through;
+            color: #64748b; /* slate-500 */
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-64 bg-indigo-900 text-white flex flex-col md:h-full shadow-xl z-10 shrink-0">
+        <div class="p-6 border-b border-indigo-800">
+            <h1 class="text-xl font-bold tracking-tight mb-1">Lic. en Psicología</h1>
+            <p class="text-indigo-300 text-xs font-medium uppercase tracking-wider">Desarrollo del Adulto</p>
+        </div>
+        
+        <div class="p-4 flex-grow overflow-y-auto">
+            <p class="text-xs text-indigo-400 mb-3 px-2 font-semibold uppercase">Menú de Planeación</p>
+            <nav class="space-y-1" id="navTabs">
+                <button onclick="switchTab('resumen')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium transition-colors bg-indigo-800 text-white" data-target="resumen">
+                    <i class="fa-solid fa-list-check w-5 text-center"></i> Resumen Unidad 1
+                </button>
+                <button onclick="switchTab('sesion1')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-800 hover:text-white" data-target="sesion1">
+                    <i class="fa-solid fa-stopwatch w-5 text-center"></i> Sesión 1 (2 hrs)
+                </button>
+                <button onclick="switchTab('sesion2')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-800 hover:text-white" data-target="sesion2">
+                    <i class="fa-solid fa-brain w-5 text-center"></i> Sesión 2 (2 hrs)
+                </button>
+                <button onclick="switchTab('sesion3')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-800 hover:text-white" data-target="sesion3">
+                    <i class="fa-solid fa-people-arrows w-5 text-center"></i> Sesión 3 (2 hrs)
+                </button>
+                <button onclick="switchTab('evaluacion')" class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-800 hover:text-white" data-target="evaluacion">
+                    <i class="fa-solid fa-clipboard-check w-5 text-center"></i> Evaluación
+                </button>
+            </nav>
+
+            <!-- Progress Tracker -->
+            <div class="mt-8 px-2">
+                <p class="text-xs text-indigo-400 mb-2 font-semibold uppercase">Progreso de Unidad</p>
+                <div class="w-full bg-indigo-950 rounded-full h-2.5 mb-1">
+                    <div id="progressBar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p id="progressText" class="text-xs text-right text-indigo-300">0% completado</p>
+            </div>
+        </div>
+        
+        <div class="p-4 bg-indigo-950 text-xs text-center text-indigo-400 border-t border-indigo-900">
+            <p>UAN - Área de C.S. y Humanidades</p>
+            <p class="mt-1">Tiempo Total: 6 horas</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-50 relative">
+        <div class="max-w-4xl mx-auto p-6 md:p-8">
+            
+            <!-- TAB: Resumen -->
+            <section id="resumen" class="tab-content active">
+                <header class="mb-8 border-b border-slate-200 pb-6">
+                    <div class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider mb-3">Unidad 1</div>
+                    <h2 class="text-3xl font-bold text-slate-800">Edad Adulta Temprana</h2>
+                    <p class="text-slate-500 mt-2">Planeación didáctica orientada al análisis de las características físicas, cognitivas y psicosociales. Duración: 6 horas.</p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="font-semibold text-lg text-indigo-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-bullseye text-indigo-500"></i> Competencia a desarrollar</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Analizar las características del desarrollo humano en la adultez temprana, describiendo los cambios físicos, cognitivos y psicosociales para reflexionar sobre la estructura de la personalidad con actitud responsable.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="font-semibold text-lg text-indigo-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-book-open-reader text-indigo-500"></i> Bibliografía Base</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed"><strong>Papalia, D.E. y Martorell, G.A. (2017).</strong> Desarrollo humano. 13ª ed. McGraw Hill Education.<br><br><strong>Craig, G.J. (2009).</strong> Desarrollo Psicológico. 9ª ed. Pearson.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="bg-slate-100 px-5 py-3 border-b border-slate-200">
+                        <h3 class="font-semibold text-slate-700">Contenido Temático</h3>
+                    </div>
+                    <ul class="divide-y divide-slate-100">
+                        <li class="p-4 flex gap-4 hover:bg-slate-50">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">1.1</div>
+                            <div>
+                                <h4 class="font-medium text-slate-800">Desarrollo Físico (Sesión 1)</h4>
+                                <p class="text-sm text-slate-500 mt-1">Estado de salud, influencias comportamentales, nutrición, obesidad, aspectos sexuales y reproductivos.</p>
+                            </div>
+                        </li>
+                        <li class="p-4 flex gap-4 hover:bg-slate-50">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold">1.2</div>
+                            <div>
+                                <h4 class="font-medium text-slate-800">Desarrollo Cognitivo (Sesión 2)</h4>
+                                <p class="text-sm text-slate-500 mt-1">Inteligencia creadora, inteligencia práctica, inteligencia emocional, educación y trabajo.</p>
+                            </div>
+                        </li>
+                        <li class="p-4 flex gap-4 hover:bg-slate-50">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold">1.3</div>
+                            <div>
+                                <h4 class="font-medium text-slate-800">Desarrollo Psicosocial (Sesión 3)</h4>
+                                <p class="text-sm text-slate-500 mt-1">Relaciones íntimas, estilos de vida matrimonial/no matrimonial, vida familiar y término del matrimonio.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- TAB: Sesion 1 -->
+            <section id="sesion1" class="tab-content">
+                <header class="mb-6 border-b border-slate-200 pb-4">
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-stopwatch text-blue-500"></i> Sesión 1: Desarrollo Físico</h2>
+                            <p class="text-slate-500 mt-1 text-sm">Tema 1.1 | Duración: 2 Horas</p>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="space-y-4">
+                    <!-- Actividad 1 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t1-1" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t1-1" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-slate-800">Encuadre y Cuestionario Diagnóstico</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">30 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Evaluar saberes previos e introducir la unidad de aprendizaje.</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Presenta los objetivos de la unidad. Aplica un cuestionario de 5 preguntas abiertas sobre qué consideran que marca el inicio de la adultez.</li>
+                                    <li><strong>Alumno:</strong> Responde individualmente y participa en la plenaria compartiendo su visión.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Actividad 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t1-2" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t1-2" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-slate-800">Análisis: Salud y Nutrición en el Joven Adulto (1.1.1 y 1.1.2)</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">45 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Identificar la influencia del estilo de vida en la salud biológica del adulto joven.</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Expone con apoyo visual los picos físicos de esta etapa y estadísticas de obesidad y hábitos (basado en Papalia).</li>
+                                    <li><strong>Alumno:</strong> En parejas, elaboran un <em>Cuadro de Análisis</em> contrastando los "Hábitos de riesgo" vs "Factores protectores" observados en la población universitaria actual.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Actividad 3 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t1-3" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t1-3" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-slate-800">Estudio de Caso: Sexualidad y Reproducción (1.1.3)</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">45 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Reflexionar sobre las implicaciones psicosociales y biológicas de la salud reproductiva.</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Proporciona viñetas de casos cortos sobre planificación familiar y problemas de infertilidad temprana.</li>
+                                    <li><strong>Alumno:</strong> En grupos de 4, discuten el caso y redactan una breve reflexión sobre cómo estos eventos alteran el curso normativo del desarrollo adulto. Se entrega como evidencia formativa.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Sesion 2 -->
+            <section id="sesion2" class="tab-content">
+                <header class="mb-6 border-b border-slate-200 pb-4">
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-brain text-purple-500"></i> Sesión 2: Desarrollo Cognitivo</h2>
+                            <p class="text-slate-500 mt-1 text-sm">Tema 1.2 | Duración: 2 Horas</p>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="space-y-4">
+                    <!-- Actividad 1 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t2-1" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t2-1" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-slate-800">Pensamiento Posformal e Inteligencia (1.2.1)</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">40 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Diferenciar la inteligencia práctica de la creadora mediante resolución de dilemas.</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Introduce el concepto de pensamiento posformal (Sinnott, Schaie). Plantea un "Dilema de Vida" en el pizarrón.</li>
+                                    <li><strong>Alumno:</strong> Mediante "lluvia de ideas", aportan soluciones prácticas y soluciones creativas. Toman notas de las diferencias estructurales de ambos tipos de inteligencia.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Actividad 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t2-2" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t2-2" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-slate-800">Taller de Inteligencia Emocional (1.2.2)</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">40 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Identificar la importancia de la regulación emocional en el éxito del adulto joven.</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Facilita un test breve (instrumento estandarizado corto o escala Likert de autopercepción de Salovey/Mayer adaptada).</li>
+                                    <li><strong>Alumno:</strong> Responden la escala y elaboran un "Mapa de Emociones" personal sobre situaciones estresantes de su etapa actual.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Actividad 3 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t2-3" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t2-3" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-slate-800">Debate: Educación y Transición al Trabajo (1.2.3)</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">40 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Analizar críticamente el impacto del nivel educativo en el desarrollo cognitivo y laboral.</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Modera un debate estructurado dividiendo el grupo a favor y en contra de la premisa: <em>"La educación superior garantiza un trabajo exitoso en la adultez temprana"</em>.</li>
+                                    <li><strong>Alumno:</strong> Investigan (lectura previa encomendada) y formulan argumentos sólidos, participando activamente respetando tiempos y opiniones (Evaluación participativa).</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Sesion 3 -->
+            <section id="sesion3" class="tab-content">
+                <header class="mb-6 border-b border-slate-200 pb-4">
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-people-arrows text-pink-500"></i> Sesión 3: Desarrollo Psicosocial</h2>
+                            <p class="text-slate-500 mt-1 text-sm">Tema 1.3 | Duración: 2 Horas</p>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="space-y-4">
+                    <!-- Actividad 1 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t3-1" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t3-1" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-slate-800">Teorías del Relacionamiento (1.3.1 y 1.3.2)</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">45 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Comprender la formación de la intimidad vs aislamiento (Erikson) y las bases del amor (Sternberg).</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Explica la teoría triangular del amor de Sternberg y modelos de estilos de vida (soltería, cohabitación, matrimonio).</li>
+                                    <li><strong>Alumno:</strong> Realiza una tabla comparativa sobre los estilos de vida maritales y no maritales, ventajas y desventajas psicosociales observadas en la cultura mexicana.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Actividad 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t3-2" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t3-2" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-slate-800">El ciclo familiar y rupturas (1.3.3 y 1.3.4)</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">45 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Analizar los estresores de la paternidad temprana y las consecuencias del divorcio.</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Proyecta un clip de video (10 mins) que muestra un conflicto de pareja joven frente a la crianza o separación.</li>
+                                    <li><strong>Alumno:</strong> Elabora un breve ensayo (1 cuartilla) "Reporte de observación", identificando cómo la crisis afecta el autoconcepto de los adultos involucrados.</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Actividad 3 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition hover:shadow-md bg-indigo-50/50">
+                        <div class="flex items-start gap-4">
+                            <input type="checkbox" id="t3-3" class="task-check mt-1 w-5 h-5 accent-emerald-500 cursor-pointer checkbox-custom">
+                            <label for="t3-3" class="flex-1 cursor-pointer">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h4 class="font-semibold text-indigo-900">Cierre de Unidad: Mapa Conceptual Integral</h4>
+                                    <span class="text-xs font-bold px-2 py-1 bg-indigo-100 text-indigo-700 rounded">30 min</span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-2"><strong>Objetivo:</strong> Sintetizar los conocimientos teóricos de la Unidad 1 en una representación gráfica integradora.</p>
+                                <ul class="text-sm text-slate-500 list-disc pl-5 space-y-1">
+                                    <li><strong>Docente:</strong> Proporciona instrucciones y rúbrica para el mapa conceptual. Supervisa el trabajo.</li>
+                                    <li><strong>Alumno:</strong> Elabora un Mapa Conceptual que conecte el desarrollo Físico, Cognitivo y Psicosocial de la edad adulta temprana. (Evidencia para portafolio/evaluación).</li>
+                                </ul>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Evaluación -->
+            <section id="evaluacion" class="tab-content">
+                <header class="mb-6 border-b border-slate-200 pb-4">
+                    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-clipboard-check text-emerald-500"></i> Criterios de Evaluación Unidad 1</h2>
+                    <p class="text-slate-500 mt-1 text-sm">Resumen de evidencias solicitadas en esta unidad (Aportación a la calificación global).</p>
+                </header>
+
+                <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-100 text-slate-700 uppercase font-semibold">
+                            <tr>
+                                <th class="px-6 py-4">Evidencia de Aprendizaje</th>
+                                <th class="px-6 py-4">Tipo</th>
+                                <th class="px-6 py-4">Sesión correspondiente</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white text-slate-600">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4">Participación argumentada en Cuestionario Diagnóstico y Plenarias (Debate educativo).</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-md text-xs font-medium">Participación</span></td>
+                                <td class="px-6 py-4">Sesión 1 y 2</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4">Cuadro comparativo: Riesgos vs Protección en Salud, y Estilos Maritales.</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Trabajo Equipo</span></td>
+                                <td class="px-6 py-4">Sesión 1 y 3</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4">Ensayo reflexivo / Reporte de observación sobre dinámica de divorcio o caso clínico reproductivo.</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-purple-100 text-purple-700 rounded-md text-xs font-medium">Trabajo Indiv.</span></td>
+                                <td class="px-6 py-4">Sesión 1 y 3</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 bg-emerald-50/30">
+                                <td class="px-6 py-4 font-medium text-emerald-800">Mapa Conceptual Integrador de la Unidad 1</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded-md text-xs font-medium">Eval. Parcial / Integradora</span></td>
+                                <td class="px-6 py-4">Sesión 3 (Cierre)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Floating Notes Button -->
+    <button onclick="toggleNotes()" class="fixed bottom-6 right-6 bg-indigo-600 text-white w-14 h-14 rounded-full shadow-lg hover:bg-indigo-700 transition flex items-center justify-center text-xl z-20">
+        <i class="fa-solid fa-pen-to-square"></i>
+    </button>
+
+    <!-- Slide-out Notes Panel -->
+    <div id="notesPanel" class="fixed top-0 right-0 h-full w-full md:w-80 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-30 flex flex-col border-l border-slate-200">
+        <div class="bg-indigo-900 text-white p-4 flex justify-between items-center">
+            <h3 class="font-bold flex items-center gap-2"><i class="fa-solid fa-note-sticky"></i> Apuntes del Docente</h3>
+            <button onclick="toggleNotes()" class="text-indigo-200 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        <div class="p-4 flex-grow flex flex-col">
+            <p class="text-xs text-slate-500 mb-2">Usa este espacio para anotar ideas sobre dinámicas, materiales necesarios o incidencias del grupo. (Se guarda localmente).</p>
+            <textarea id="teacherNotes" class="flex-grow w-full border border-slate-300 rounded-lg p-3 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none" placeholder="Ej. Traer copias de la lectura de Papalia para la sesión 1..."></textarea>
+            <button onclick="saveNotes()" class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2 rounded-lg transition-colors flex justify-center items-center gap-2">
+                <i class="fa-solid fa-save"></i> Guardar Apuntes
+            </button>
+            <p id="saveMsg" class="text-xs text-emerald-600 mt-2 text-center opacity-0 transition-opacity">¡Guardado exitosamente!</p>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Reset all buttons
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-indigo-800', 'text-white');
+                el.classList.add('text-indigo-200');
+            });
+            
+            // Show target content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Highlight active button
+            const activeBtn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-indigo-200');
+                activeBtn.classList.add('bg-indigo-800', 'text-white');
+            }
+        }
+
+        // Progress logic
+        const checkboxes = document.querySelectorAll('.task-check');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = document.querySelectorAll('.task-check:checked').length;
+            const percentage = total === 0 ? 0 : Math.round((checked / total) * 100);
+            
+            progressBar.style.width = `${percentage}%`;
+            progressText.textContent = `${percentage}% completado`;
+            
+            // Save state to local storage
+            checkboxes.forEach((cb, index) => {
+                localStorage.setItem(`task_${index}`, cb.checked);
+            });
+        }
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', updateProgress);
+        });
+
+        // Notes Panel logic
+        const notesPanel = document.getElementById('notesPanel');
+        const textarea = document.getElementById('teacherNotes');
+        
+        function toggleNotes() {
+            if (notesPanel.classList.contains('translate-x-full')) {
+                notesPanel.classList.remove('translate-x-full');
+            } else {
+                notesPanel.classList.add('translate-x-full');
+            }
+        }
+
+        function saveNotes() {
+            localStorage.setItem('teacher_notes', textarea.value);
+            const msg = document.getElementById('saveMsg');
+            msg.style.opacity = '1';
+            setTimeout(() => {
+                msg.style.opacity = '0';
+            }, 2000);
+        }
+
+        // Initialize state on load
+        window.onload = function() {
+            // Restore checkboxes
+            checkboxes.forEach((cb, index) => {
+                const isChecked = localStorage.getItem(`task_${index}`) === 'true';
+                cb.checked = isChecked;
+            });
+            updateProgress();
+
+            // Restore notes
+            const savedNotes = localStorage.getItem('teacher_notes');
+            if (savedNotes) {
+                textarea.value = savedNotes;
+            }
+        }
+    </script>
+</body>
+</html>
